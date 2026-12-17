@@ -94,7 +94,7 @@ const LOCALES = [
 const ROUTES = ['', 'details/', 'watch/'];
 // The guides exist in three languages (src/lib/guides.ts).
 const GUIDE_LOCALES = ['en', 'zh-cn', 'ja'];
-const GUIDE_ROUTES = ['compare/', 'guides/codex-blender/'];
+const GUIDE_ROUTES = ['compare/', 'guides/codex-blender/', 'guides/mac-virtual-display/'];
 // The yomado skill's public folder in the app's repository.
 const SKILL_URL = 'https://github.com/chekusu/yomado/tree/main/skills/yomado';
 const CLIPBOARD = ['clipboard-read', 'clipboard-write'];
@@ -2250,7 +2250,7 @@ await check('404 page, sitemap and robots.txt', async () => {
   for (const loc of GUIDE_LOCALES.flatMap((key) => GUIDE_ROUTES.map((r) => `${SITE}${siteLocale(key).path}${r}`))) {
     assert.ok(sitemap.includes(`<loc>${loc}</loc>`), `sitemap ${loc}`);
   }
-  assert.equal((sitemap.match(/<loc>/g) ?? []).length, SITE_LOCALES.length * ROUTES.length + GUIDE_LOCALES.length * GUIDE_ROUTES.length, '48 pages and 6 guides');
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, SITE_LOCALES.length * ROUTES.length + GUIDE_LOCALES.length * GUIDE_ROUTES.length, '48 pages and 9 guides');
   for (const l of SITE_LOCALES) assert.ok(sitemap.includes(`hreflang="${l.lang}"`), `sitemap hreflang ${l.lang}`);
   // Every other language's way home, in its own words, on the 404 page.
   const homes = await page.$$eval('.not-found a[hreflang]', (els) => els.map((e) => e.getAttribute('hreflang')));

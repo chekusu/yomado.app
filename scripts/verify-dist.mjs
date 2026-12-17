@@ -315,7 +315,7 @@ try {
 // The guides: English, Simplified Chinese and Japanese, each with alternates for exactly those three
 // plus x-default, the FAQ it shows as structured data, and the release download.
 const GUIDE_LOCALES = ['en', 'zh-cn', 'ja'];
-const GUIDE_ROUTES = ['compare/', 'guides/codex-blender/'];
+const GUIDE_ROUTES = ['compare/', 'guides/codex-blender/', 'guides/mac-virtual-display/'];
 for (const locale of GUIDE_LOCALES) {
   for (const route of GUIDE_ROUTES) {
     const where = `${LOCALES[locale]}${route}index.html`;
