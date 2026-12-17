@@ -17,10 +17,11 @@ screen. It is not an agent, a remote desktop or an MCP replacement — it only s
   `/es/`, `/fr/`, `/de/`, `/it/`, `/pt-br/`, `/nl/`, `/pl/`, `/tr/`, `/ar/`, `/hi/` and `/id/`. Each
   has the home page, install, checksum and requirements at `details/`, and the one-minute film with
   the browser's own controls at `watch/`: 48 pages
-- Two guides in English, Simplified Chinese and Japanese only, for what people ask before they
+- Three guides in English, Simplified Chinese and Japanese only, for what people ask before they
   know yomado's name: `compare/` (giving an AI agent its own screen on a Mac: yomado, SpaceO,
-  display utilities, dummy plugs, virtual machines) and `guides/codex-blender/` (Codex computer use
-  in Blender on its own screen): 6 more pages. Their `hreflang` alternates name those three, and
+  display utilities, dummy plugs, virtual machines), `guides/codex-blender/` (Codex computer use
+  in Blender on its own screen) and `guides/mac-virtual-display/` (adding a virtual display to a Mac
+  without a dummy plug, and when another tool fits better): 9 more pages. Their `hreflang` alternates name those three, and
   the language menu sends the other languages to their home page
 - A language menu in the header (and a list in the footer) links every page to the same page in
   the other languages and keeps the section in view

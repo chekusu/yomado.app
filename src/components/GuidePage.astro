@@ -8,7 +8,7 @@ import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import { copyFor } from '../i18n';
 import { phrased } from '../lib/text';
-import { GUIDES_UPDATED, GUIDE_LOCALES, GUIDE_ROUTES, guidesFor, type GuideKey, type GuideLocale } from '../lib/guides';
+import { GUIDE_CHECKED, GUIDE_LOCALES, GUIDE_ROUTES, guidesFor, type GuideKey, type GuideLocale } from '../lib/guides';
 import { LOCALE_PATH, LOCALE_TAG, PUBLISHER, RELEASE, canonical, formatDate, localeHref, withBase } from '../lib/site';
 
 interface Props {
@@ -33,7 +33,7 @@ const structuredData = {
       description: g.meta.description,
       url: canonical(path),
       inLanguage: LOCALE_TAG[locale],
-      dateModified: GUIDES_UPDATED,
+      dateModified: GUIDE_CHECKED[key],
       author: PUBLISHER,
       publisher: PUBLISHER,
     },
@@ -68,7 +68,7 @@ const structuredData = {
       <p class="eyebrow">{g.eyebrow}</p>
       <h1 class="headline" set:html={phrased(g.title)} />
       <p class="sub">{g.lede}</p>
-      <p class="fine">{all.updated.replace('{date}', formatDate(GUIDES_UPDATED, locale))}</p>
+      <p class="fine">{all.updated.replace('{date}', formatDate(GUIDE_CHECKED[key], locale))}</p>
     </header>
 
     <div class="rows wrap">

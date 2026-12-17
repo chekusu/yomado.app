@@ -1,6 +1,7 @@
 /**
  * Guides: pages that answer what people ask a search engine or an AI assistant before they know
- * yomado's name ("give an AI agent its own screen on a Mac", "Codex computer use in Blender").
+ * yomado's name ("give an AI agent its own screen on a Mac", "Codex computer use in Blender",
+ * "Mac virtual display without a dummy plug").
  * Unlike home, details and watch, they exist only in the languages most of yomado's visitors read
  * (English, Simplified Chinese, Japanese); every other language's menu links to its home page.
  */
@@ -14,7 +15,11 @@ export const GUIDE_LOCALES = ['en', 'zh-cn', 'ja'] as const satisfies readonly L
 export type GuideLocale = (typeof GUIDE_LOCALES)[number];
 
 /** Each guide's path below a locale's root. */
-export const GUIDE_ROUTES = { compare: 'compare/', codexBlender: 'guides/codex-blender/' } as const;
+export const GUIDE_ROUTES = {
+  compare: 'compare/',
+  codexBlender: 'guides/codex-blender/',
+  macVirtualDisplay: 'guides/mac-virtual-display/',
+} as const;
 export type GuideKey = keyof typeof GUIDE_ROUTES;
 
 export const isGuideLocale = (locale: Locale): locale is GuideLocale => (GUIDE_LOCALES as readonly Locale[]).includes(locale);
@@ -63,5 +68,9 @@ export function guidesFor(locale: GuideLocale): GuideCopy {
   return builders[locale](releaseFacts(locale));
 }
 
-/** When the guides were last checked against the app and the tools they compare. */
-export const GUIDES_UPDATED = '2026-11-24';
+/** When each guide was last checked against the app and the tools it compares. */
+export const GUIDE_CHECKED: Record<GuideKey, string> = {
+  compare: '2026-11-24',
+  codexBlender: '2026-11-24',
+  macVirtualDisplay: '2026-12-17',
+};

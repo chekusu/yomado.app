@@ -197,5 +197,100 @@ export default (r: ReleaseFacts): GuideCopy => ({
         ],
       },
     },
+    macVirtualDisplay: {
+      linkText: 'A Mac virtual display without a plug',
+      navText: 'Virtual display',
+      meta: {
+        title: 'Add a virtual display to a Mac without a dummy plug: yomado, DeskPad, BetterDisplay',
+        description:
+          'How to add a virtual display (a virtual monitor) to an Apple silicon Mac in software, with no HDMI dummy plug: what yomado gives you, and when DeskPad, BetterDisplay, a dummy plug, Sidecar or a virtual machine fits better.',
+      },
+      eyebrow: 'Guide',
+      title: 'A second screen,|without the plug.',
+      lede: 'macOS can drive screens that exist only in software. An app asks for one, and windows can move onto it as if a monitor were plugged in. Here is how to add one with yomado, what you get, and when another tool suits what you want it for.',
+      sections: [
+        {
+          id: 'short-answer',
+          title: 'The short answer',
+          html: [
+            'To give apps, or an AI agent working in them, a screen that isn’t one of your monitors, use <strong>yomado</strong>: free, open source, for Apple silicon Macs with macOS 14 or later. To look at the extra screen yourself in a window, use <strong>DeskPad</strong>. For HiDPI scaling or mirroring tricks on the monitors you have, use <strong>BetterDisplay</strong>. An HDMI dummy plug still suits a headless Mac mini that must believe a monitor is attached.',
+          ],
+        },
+        {
+          id: 'with-yomado',
+          title: 'Add one with yomado',
+          steps: [
+            'Download yomado, unzip it and open <strong>Yomado.app</strong>. Click the lock icon in its panel and switch on Accessibility for it in System Settings, so it can move windows.',
+            'Click <strong>＋ 新建屏幕</strong> (New Display; the app’s interface is in Chinese). Give the screen a name, choose 1920 × 1080 or 2560 × 1440, switch HiDPI on or off, then create and start it.',
+            'Drag an app’s icon from one of your screens onto the new one in the panel. That app’s windows move there.',
+            'Drag the icon back to a physical screen when you’re done, or close the screen: closing first sends its windows back to your displays.',
+          ],
+        },
+        {
+          id: 'what-you-get',
+          title: 'What you get',
+          items: [
+            'A screen that macOS treats as part of your desktop, to the right of the ones you have. Your main display stays the main display.',
+            'As many named screens as you need, each with its own size. HiDPI doubles each dimension: 1920 × 1080 becomes 3840 × 2160 pixels.',
+            'The panel shows every screen in order, with the apps on each, and you move apps between them by dragging.',
+            'yomado asks macOS to keep the Mac awake while a virtual screen exists. Screens aren’t recreated after a restart; saved ones wait in the panel with a Start button (启动).',
+            'You don’t see the screen itself on a monitor. Apps and agents use it; to look at it, use a screenshot or a screen viewer.',
+          ],
+        },
+        {
+          id: 'which-tool',
+          title: 'Which tool for what',
+          table: {
+            caption: 'Ways to add a screen to a Mac, by what you want it for',
+            head: ['You want', 'Use', 'Why'],
+            rows: [
+              ['An AI agent’s apps off your monitors', 'yomado, or SpaceO', 'Named screens per agent, and the task’s windows moved on and back'],
+              ['To see the extra screen in a window, or share it in a call', 'DeskPad', 'It shows its virtual display inside a window on your screen'],
+              ['HiDPI scaling, mirroring or fine control of real monitors', 'BetterDisplay (once BetterDummy)', 'Virtual screens are free; some other features are paid'],
+              ['A headless Mac mini that must think a monitor is attached', 'An HDMI or USB-C dummy plug', 'Hardware, so it needs no app; one fixed screen per plug'],
+              ['A real second screen you can look at', 'Sidecar to an iPad, or AirPlay to another Mac', 'Built into macOS; it needs the other device'],
+              ['Apps kept apart from your files and accounts', 'A macOS virtual machine', 'A separate Mac with its own desktop'],
+            ],
+          },
+          after: ['Details of the other tools are from their own pages. Check each project for its current state.'],
+        },
+        {
+          id: 'limits',
+          title: 'What yomado doesn’t do',
+          items: [
+            'It doesn’t show its screens in a window; it isn’t a remote desktop.',
+            'It doesn’t change how your real monitors scale or mirror.',
+            'It runs on Apple silicon only, with macOS 14 or later.',
+            'It is experimental and uses private macOS APIs, so a system update can break it.',
+            'Its interface is in Simplified Chinese.',
+          ],
+        },
+      ],
+      faq: {
+        title: 'Questions',
+        items: [
+          {
+            q: 'How do I add a virtual display to a Mac without a dummy plug?',
+            a: 'Use an app that creates one in software. In yomado, click New Display (＋ 新建屏幕), name the screen, choose 1920 × 1080 or 2560 × 1440 and start it; then drag apps onto it in the panel. No plug or adapter is needed.',
+          },
+          {
+            q: 'Is yomado free?',
+            a: 'Yes. It is free and open source under the MIT license; official releases are signed with Developer ID and notarized by Apple.',
+          },
+          {
+            q: 'Can I see what is on a yomado virtual display?',
+            a: 'Not on a monitor: the screen exists for apps and agents. yomado’s panel shows which apps are on it, and a screenshot or screen viewer shows its contents. To watch an extra screen in a window, DeskPad is made for that.',
+          },
+          {
+            q: 'Does the virtual display come back after a restart?',
+            a: 'Not by itself. Its name and settings are saved, and it waits in yomado’s panel, where Start (启动) brings it back.',
+          },
+          {
+            q: 'Does it work on an Intel Mac?',
+            a: 'No. yomado is built for Apple silicon Macs with macOS 14 or later.',
+          },
+        ],
+      },
+    },
   },
 });

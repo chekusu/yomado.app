@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { GUIDES_UPDATED, GUIDE_LOCALES, GUIDE_ROUTES } from '../lib/guides';
+import { GUIDE_CHECKED, GUIDE_LOCALES, GUIDE_ROUTES, type GuideKey } from '../lib/guides';
 import { LOCALES, LOCALE_PATH, LOCALE_TAG, canonical, type Locale } from '../lib/site';
 
 // Home, the download details and the film exist once per locale; the guides in three of them.
@@ -7,7 +7,7 @@ import { LOCALES, LOCALE_PATH, LOCALE_TAG, canonical, type Locale } from '../lib
 // page's date, so the other pages go without one.
 const PAGES: { route: string; locales: readonly Locale[]; lastmod?: string }[] = [
   ...['', 'details/', 'watch/'].map((route) => ({ route, locales: LOCALES })),
-  ...Object.values(GUIDE_ROUTES).map((route) => ({ route, locales: GUIDE_LOCALES, lastmod: GUIDES_UPDATED })),
+  ...(Object.keys(GUIDE_ROUTES) as GuideKey[]).map((k) => ({ route: GUIDE_ROUTES[k], locales: GUIDE_LOCALES, lastmod: GUIDE_CHECKED[k] })),
 ];
 
 export const GET: APIRoute = () => {
