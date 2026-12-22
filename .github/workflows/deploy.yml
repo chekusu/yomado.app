@@ -2,7 +2,7 @@ name: Build and deploy
 
 on:
   push:
-    # main is production; preview/* branches deploy to their own Pages preview URL.
+    # main is production. preview/* branches build and test; they are not published for now (see the deploy job).
     branches: [main, 'preview/**']
   pull_request:
   workflow_dispatch:
@@ -48,27 +48,48 @@ jobs:
           path: dist
           retention-days: 1
 
-  # Deploys run on the sandbank-tyo runner reserved for public repositories. It can read
-  # only this site's Cloudflare token from the key store; the repository has no GitHub secrets.
-  # Pull requests never reach it: the job runs only for pushes, and workflows from outside
-  # contributors need approval before they run at all.
-  # A push to main updates the production site; a push to preview/<name> only publishes a
-  # preview deployment at <branch alias>.<project>.pages.dev and leaves production alone.
+  # Deploys get a 30-minute Cloudflare token (Pages Write only) from keys.shipkey.dev for this repository's
+  # deploy.yml on main, by GitHub OIDC (rule yomado-app-pages-deploy in chekusu/cloud.sandbank.dev
+  # deploy/shipkey-issuer/wrangler.jsonc). The repository has no GitHub secrets and the runner holds no key.
+  # Pull requests never reach this job: it runs only for pushes, and workflows from outside contributors
+  # need approval before they run at all. Only main deploys for now: the rule covers refs/heads/main, so
+  # preview/<name> branches build and test but are not published.
   deploy:
     needs: site
-    if: github.event_name == 'push'
-    runs-on: [self-hosted, tyo-deploy-public]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       # The checkout supplies the Pages functions; the site itself comes from the build job.
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - uses: actions/download-artifact@v4
         with:
           name: site-dist
           path: dist
 
-      - name: Load deploy keys
-        run: vas-ci-env deploy.yomado.app
+      - name: Deploy token from keys.shipkey.dev
+        run: |
+          set -euo pipefail
+          oidc=$(curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://keys.shipkey.dev" | jq -r .value)
+          echo "::add-mask::$oidc"
+          res=$(curl -sS -X POST -H "Authorization: Bearer $oidc" -w '\n%{http_code}' https://keys.shipkey.dev/ci/token)
+          code=${res##*$'\n'}; body=${res%$'\n'*}
+          if [ "$code" != 200 ]; then
+            echo "keys.shipkey.dev answered HTTP $code: $(echo "$body" | jq -c '{error, message}' 2>/dev/null)"
+            exit 1
+          fi
+          token=$(echo "$body" | jq -r .cloudflareToken)
+          echo "::add-mask::$token"
+          echo "token until $(echo "$body" | jq -r .expiresAt), missing permissions: $(echo "$body" | jq -c .missing)"
+          { echo "CLOUDFLARE_API_TOKEN=$token"; echo "CLOUDFLARE_ACCOUNT_ID=$(echo "$body" | jq -r .cloudflareAccountId)"; } >> "$GITHUB_ENV"
 
       - name: Deploy to Cloudflare Pages
         env:
