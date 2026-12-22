@@ -329,11 +329,12 @@ SITE_BASE=/preview/ npm test
 `wrangler pages deploy dist` to the Cloudflare Pages project `yomado-dev`:
 
 - a push to **`main`** updates the production site, `yomado.app` and `www.yomado.app`;
-- a push to **`preview/<name>`** publishes only a preview deployment at
-  `preview-<name>.yomado-dev.pages.dev`, leaving production as it is.
+- a push to **`preview/<name>`** builds and tests but is not published for now (see below).
 
-The deploy step runs only where Cloudflare credentials are available and is skipped elsewhere, so
-forks and pull requests just build and test. `dist/` works on any static host; serve
+The deploy job asks `keys.shipkey.dev` for a 30-minute Cloudflare token (Pages Write only) with the
+run's GitHub OIDC token; the issuer's rule `yomado-app-pages-deploy` covers this workflow on `main`
+only, which is why preview branches are not published. The repository holds no Cloudflare secret,
+so forks and pull requests just build and test. `dist/` works on any static host; serve
 `dist/404.html` for missing paths.
 
 ## Copy and claims
